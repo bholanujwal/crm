@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>NeoServ Job Card</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #fff7ed, #fde68a); */
+            font-size: 14px;
+            font-family: sans-serif,"Inter", system-ui;
+        }
+
+        .invoice {
+            max-width: 720px;
+            margin: 40px auto;
+            background: #fffdf9;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 20px 45px rgba(120, 53, 15, 0.15);
+        } 
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #78350f;
+        }
+
+        .section-card {
+            background: #fffbf5;
+            border: 1px solid #f3e8d8;
+            border-radius: 14px;
+            padding: 16px;
+            height: 100%;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #f3e8d8;
+            padding-bottom: 6px;
+            letter-spacing: .04em;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #78350f;
+        }
+
+        .value {
+            color: #111827;
+            overflow-wrap: anywhere;
+        }
+
+        .job-badge {
+            background: #78350f;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .notes li {
+            margin-bottom: 6px;
+            color: #78350f;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .invoice {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invoice">
+
+        <div class="row align-items-center mb-4">
+            <div class="col-md-6 d-flex align-items-center gap-3">
+                <img src="/logo.png.avif" width="48" height="48" class="rounded-circle" alt="logo">
+                <div>
+                    <div class="brand">NeoServ Job Card</div>
+                    <small class="text-muted">
+                        Neo Complex, 4/288<br>
+                        Bhanimandal, Lalitpur, Nepal<br>
+                        Tel: +977 9812345673 | email@gmail.com
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <span class="job-badge">Job No: 069</span>
+                <div class="mt-2 text-muted">
+                    <div>Date In: <strong>2025-03-25</strong></div>
+                    <div>Date Out: <strong>2025-08-25</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12">
+                <div class="p-3 rounded-3 border bg-white d-flex 
+                justify-content-between align-items-center">
+                    <div>
+                        <small class="d-block fs-6">Lead Name:</small>
+                        <small class="fs-6">Battery Health Issue:</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <div class="section-title">Customer Information</div>
+                    <div>
+                        <span class="label">Name:</span>
+                        <span class="value">NMB Bank Ltd.</span>
+                    </div>
+                    <div><span class="label">Address:</span> Bijulibazar, Kathmandu</div>
+                    <div><span class="label">Phone:</span> 9823457353</div>
+                    <div><span class="label">Alt Phone:</span></div>
+                    <div class="mt-2">
+                        <span class="label">Note:</span>
+                        Battery drains quickly, device under warranty.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <div class="section-title">Equipment Information</div>
+                    <div><span class="label">Product:</span> Laptop</div>
+                    <div><span class="label">Model:</span> Latitude 3450</div>
+                    <div><span class="label">Serial No:</span> BLD3VB4</div>
+                    <div><span class="label">Purchase Date:</span></div>
+                    <div><span class="label">Service Type:</span> Warranty</div>
+                    <div><span class="label">NNPL Inv No:</span></div>
+                    <div><span class="label">Accessories:</span> Charger</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="section-card">
+                    <div class="section-title">Service Details</div>
+                    <div><span class="label">Problem:</span> Battery health issue</div>
+                    <div><span class="label">Device Condition:</span> Physically OK</div>
+                    <div class="mt-2">
+                        <span class="label">Condition Note:</span>
+                        Backup recommended before repair.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <div class="section-title">Check In Details</div>
+                    <div><span class="label">Condition:</span> Working</div>
+                    <div><span class="label">Accessories:</span> Charger</div>
+                    <div><span class="label">Given By:</span> Customer</div>
+                    <div><span class="label">Received By:</span> Technician</div>
+                    <div><span class="label">Signature:</span> __________________</div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="section-card">
+                    <div class="section-title">Check Out Details</div>
+                    <div><span class="label">Condition:</span></div>
+                    <div><span class="label">Accessories:</span></div>
+                    <div><span class="label">Given By:</span></div>
+                    <div><span class="label">Received By:</span></div>
+                    <div><span class="label">Signature:</span> __________________</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-card mt-4">
+            <div class="section-title">Important Notes</div>
+            <ul class="notes mb-0">
+                <li>Equipment should be collected within 7 days of repair.</li>
+                <li>Warranty covers manufacturing defects only.</li>
+                <li>Software issues are not covered under warranty.</li>
+                <li>NeoServ is not responsible for customer data.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
