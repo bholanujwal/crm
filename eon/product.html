@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ipc</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <style>
+        /* * {
+            outline: 1px solid red;
+        } */
+
+        :root {
+            --primary: #D1692E;
+            --primary-dark: #BB4C17;
+            --secondary: #4F4F4F;
+            --accent: #D1692E;
+            --accent-dark: #BB4C17;
+            --text: #2C2C2C;
+            --text-dim: #6B6B6B;
+            --bg: #FFFFFF;
+            --surface: #F8F9FA;
+            --surface-dark: #F0F1F3;
+            --gold: #D4AF37;
+            --border: #E5E7EB;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* background: rgba(255, 255, 255, 0.95); */
+            backdrop-filter: blur(20px);
+            /* border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); */
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo img {
+            width: 100px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 110%;
+            left: 0;
+            background: #ffffff;
+            min-width: 220px;
+            padding: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 20px;
+            color: #000;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(0, 0, 0, 0.06);
+            padding-left: 24px;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+        .nav-scrolled .dropdown-menu li a {
+            color: #000;
+        }
+
+
+        .nav-links a {
+            /* color: var(--text-dim); */
+            color: #181414;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            padding: 0.7rem 1.8rem;
+            background: var(--primary);
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+            box-shadow: 0 10px 30px rgba(209, 105, 46, 0.3);
+        }
+
+        .contact-btn::after {
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 5rem 2rem 2rem;
+            margin-top: 3rem;
+            /* 8rem */
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .partnership-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .legacy h2,
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .legacy-container,
+            .partnership-container {
+                padding: 3rem 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* product section */
+
+        .banner {
+            margin-top: 6.5rem;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+
+        }
+
+        .productOverview {
+            max-width: 1400px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .ProductHeader {
+            /* display: flex;
+            justify-content: space-between;
+            align-items: center; */
+            margin-bottom: 1rem;
+        }
+
+        .ProductHeader h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        @media (max-width: 1024px) {
+            .ProductHeader {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+
+            .ProductHeader h2 {
+                font-family: 'Playfair Display', serif;
+                font-size: 3rem;
+                font-weight: 700;
+                color: var(--text);
+                line-height: 1.2;
+            }
+        }
+
+        .productHeaderLeft {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .productHeaderLeft a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: transform 0.25s ease, color 0.25s ease;
+            will-change: transform;
+        }
+
+        .productHeaderLeft a:hover {
+            transform: scale(1.08);
+        }
+
+        /* .productHeaderLeft a:active {
+            transform: scale(1.05);
+        } */
+
+        .overView {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .overView p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .product {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: gray;
+        }
+
+        .productlist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            justify-items: center;
+            gap: 35px;
+        }
+
+        /* product style 1 */
+        .productCard {
+            background-color: #f9f9f9;
+            max-width: 300px;
+            border: 0.5px solid rgb(204, 196, 196);
+            border-radius: 2px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .productCard img {
+            transition: transform 0.35s ease-in-out;
+            border-radius: 3px;
+
+        }
+
+        .productCard img:hover {
+            transform: scale(1.03);
+        }
+
+        .productCardDetail {
+            margin-top: 8px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid rgb(201, 198, 198);
+            border-radius: 3px;
+            padding: 10px;
+        }
+
+        .productCardDetail h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .product-btn {
+            padding: 0.3rem 0.8rem;
+            background: var(--primary);
+            color: white !important;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all 0.4s ease;
+            border: none;
+        }
+
+        .product-btn:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+            box-shadow: 0 10px 30px rgba(209, 105, 46, 0.3);
+        }
+
+        .product-btn::after {
+            display: none;
+        }
+
+        /* product style 2 */
+        /* .productCard {
+            position: relative;
+            border-radius: 4px;
+            border: 0.5px solid rgb(134, 131, 131);
+            overflow: hidden;
+            transition: transform 0.35s ease;
+        }
+
+        .productCard:hover {
+            transform: translateY(-3px);
+        }
+
+        .productCard img {
+            width: 290px;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .productCard:hover img {
+            transform: scale(1.15);
+        }
+
+        .productCardDetail {
+            position: absolute;
+            padding: 5px;
+            margin-bottom: 5px;
+            width: 100%;
+            bottom: -1px;
+            backdrop-filter: blur(2px);
+        }
+
+        .productCardDetail h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 5px;
+            color: #fff;
+        } */
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="./index-2.html"><img src="./eontechnology-logo.png"></a>
+            </div>
+
+            <div class="nav-links">
+                <a href="./index-2.html">Home</a>
+                <!-- Products dropdown -->
+                <div class="nav-item dropdown">
+                    <a href="#products">Products</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="./product.html">IPC</a></li>
+                        <li><a href="#hdcvi">HDCVI</a></li>
+                        <li><a href="#ptz">PTZ</a></li>
+                        <li><a href="#switch">Switch</a></li>
+                        <li><a href="#nvr">NVR</a></li>
+                        <li><a href="#xvr">XVR</a></li>
+                        <li><a href="#monitor">Monitor</a></li>
+                        <li><a href="#ssc">SSC</a></li>
+                        <li><a href="#cat6">CAT 6 Cables</a></li>
+                    </ul>
+                </div>
+                <!-- Distribution dropdown -->
+                <div class="nav-item dropdown">
+                    <a href="#distribution">Distribution</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#channel-reach">Channel Reach</a></li>
+                        <li><a href="#networking">Networking</a></li>
+                        <li><a href="#trading">Trading</a></li>
+                    </ul>
+                </div>
+                <a href="#about">About</a>
+                <a href="#contact" class="contact-btn">Contact Us</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- product section -->
+    <div class="banner">
+        <img src="./image/ipc/ipc-banner.png" alt="">
+    </div>
+
+    <section class="productOverview">
+        <div class="ProductHeader">
+            <h2>IPC Camara</h2>
+            <!-- <div class="productHeaderLeft">
+                <a href="#overView">Overview</a>
+                <a href="#product">Products</a>
+            </div> -->
+        </div>
+
+        <div id="overView" class="overView section-header">
+            <h3>Overview</h3>
+            <p>As an innovation leader, EON Technology is committed to offering cutting-edge technologies and
+                products, such as multi-sensor panoramic cameras, ePoE for 800m power and data transmission over
+                Ethernet cable, AI Codec to improve encoding efficiency and save bandwidth, and accurate, precise, and
+                reliable deep learning algorithm. Multiple product levels are available to fulfill various demands. The
+                WizMind Series is for professionals who demand the latest innovations and best quality. WizSense Series
+                is for professionals looking for cost-performance balance, while Lite Series is for customers who care
+                about quality but have a tight budget. Our network cameras can be widely used in a variety of scenarios.
+                The people-counting camera can be used in smart retail stores, stations, and building entrances & exits
+                to improve operational efficiency and assist business analysis. The full-color camera can be used in
+                low-light environments for 24/7 color monitoring and can accurately identify targets in low-light
+                conditions</p>
+        </div>
+    </section>
+
+    <section id="product" class="product">
+        <div class="section-header">
+            <div class="section-tag">Products</div>
+            <h3>IPC Cameras</h3>
+        </div>
+        <div class="productlist">
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+            <div class="productCard">
+                <img src="./image/ipc/ipc 3.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+            <div class="productCard">
+                <img src="./image/ipc/ipc 3.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+            <div class="productCard">
+                <img src="./image/ipc/ipc2.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+
+            <div class="productCard">
+                <img src="./image/ipc/ipc1.png" alt="">
+                <div class="productCardDetail">
+                    <h3>DH-IPC-HDW1230T1-S5</h3>
+                    <a href="./productDetail.html" class="product-btn">View details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>EON Technology</h3>
+                <p>Your trusted partner for advanced surveillance camera solutions in Nepal. Backed by the century-old
+                    legacy of Golchha Organization.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">💼</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#distribution">Distribution</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">IP Cameras</a></li>
+                    <li><a href="#">HDCVI Cameras</a></li>
+                    <li><a href="#">PTZ Cameras</a></li>
+                    <li><a href="#">NVR & XVR</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Golchha House, Ganabahal</li>
+                    <li>Kathmandu, Nepal</li>
+                    <li>+977-9801492210</li>
+                    <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                            data-cfemail="442d2a222b04212b2a3021272c2a2b282b233d6a272b296a2a34">[email&#160;protected]</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EON Technology. All rights reserved.</p>
+            <p>Developed by NeoSoftware</p>
+        </div>
+    </footer>
+</body>
+
+</html>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        function popUpContainer() {
+            const openButtons = document.querySelectorAll('.ProductOpenButton');
+            const productDetail = document.getElementById('productDetail');
+            const closeButton = document.getElementById('closeProduct');
+            const overlay = document.getElementById("modalOverlay");
+
+
+            if (!productDetail) return;
+
+            openButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    productDetail.classList.add("active");
+                    overlay.classList.add("active");
+                });
+            });
+
+            closeButton.addEventListener("click", () => {
+                productDetail.classList.remove("active");
+                overlay.classList.remove("active");
+            });
+
+            overlay.addEventListener("click", (e) => {
+                if (!productDetail.contains(e.target)) {
+                    productDetail.classList.remove("active");
+                    overlay.classList.remove("active");
+
+                }
+            });
+        }
+
+        popUpContainer();
+    });
+</script>
